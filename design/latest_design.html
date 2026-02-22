@@ -1,12 +1,10 @@
 <!DOCTYPE html>
-
-<html class="dark" lang="en"><head>
+<html class="light" lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Sonus Canvas - Spatial Mixer</title>
+<title>Sonus Canvas - Nordic Light</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <script id="tailwind-config">
         tailwind.config = {
@@ -14,45 +12,43 @@
             theme: {
                 extend: {
                     colors: {
-                        "primary": "#3b2bee",
-                        "primary-glow": "#5646ff",
-                        "background-light": "#f6f6f8",
-                        "background-dark": "#0f0f12", // Deep charcoal/black
-                        "surface-dark": "#1b1933",
-                        "grid-line": "#2a2a35",
+                        "nordic-bg": "#fcfcfc",
+                        "nordic-surface": "rgba(255, 255, 255, 0.7)",
+                        "nordic-border": "rgba(226, 226, 230, 0.6)",
+                        "nordic-text": "#2d3748",
+                        "nordic-muted": "#718096",
+                        "pastel-sage": "#9db4a0",
+                        "pastel-terracotta": "#dcaea5",
+                        "pastel-blue": "#a4b9cc",
+                        "grid-line-light": "#e2e2e5",
                     },
                     fontFamily: {
-                        "display": ["Manrope", "sans-serif"]
+                        "ui": ["Manrope", "sans-serif"],
+                        "title": ["Playfair Display", "serif"],
                     },
                     borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px" },
                     boxShadow: {
-                        'neon': '0 0 10px theme("colors.primary"), 0 0 20px theme("colors.primary")',
-                        'neon-sm': '0 0 5px theme("colors.primary")',
+                        'soft': '0 4px 20px rgba(0, 0, 0, 0.05)',
+                        'soft-hover': '0 8px 30px rgba(0, 0, 0, 0.08)',
+                        'orb': '0 8px 16px -4px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
                     }
                 },
             },
         }
     </script>
-<style>
-        /* Custom grid pattern */
-        .bg-grid-pattern {
+<style>.bg-grid-pattern {
             background-size: 40px 40px;
-            background-image: linear-gradient(to right, #2a2a35 1px, transparent 1px),
-                              linear-gradient(to bottom, #2a2a35 1px, transparent 1px);
-        }
-        
-        /* Glassmorphism utility */
-        .glass-panel {
-            background: rgba(18, 17, 34, 0.75);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        /* Pulse animation for the center origin */
-        @keyframes pulse-ring {
-            0% { transform: scale(0.8); opacity: 0.5; }
-            100% { transform: scale(2); opacity: 0; }
+            background-image: linear-gradient(to right, #e2e2e5 1px, transparent 1px),
+                              linear-gradient(to bottom, #e2e2e5 1px, transparent 1px);
+        }.glass-panel {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+        }@keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 0.4; }
+            100% { transform: scale(2.5); opacity: 0; }
         }
         .animate-pulse-ring::before {
             content: '';
@@ -60,306 +56,271 @@
             left: 0; top: 0;
             width: 100%; height: 100%;
             border-radius: 50%;
-            background-color: #3b2bee;
-            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+            background-color: #cbd5e0;
+            animation: pulse-ring 3s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
             z-index: -1;
-        }
-
-        /* Hide scrollbar for clean look */
-        .no-scrollbar::-webkit-scrollbar {
+        }.no-scrollbar::-webkit-scrollbar {
             display: none;
         }
         .no-scrollbar {
             -ms-overflow-style: none;
             scrollbar-width: none;
+        }.material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
         }
     </style>
 </head>
-<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display overflow-hidden h-screen w-screen flex">
-<!-- Sidebar (Left) -->
-<aside class="w-80 h-full flex flex-col glass-panel z-20 border-r border-white/5 relative flex-shrink-0 transition-all duration-300">
-<!-- Header -->
-<div class="p-6 pb-4 border-b border-white/5">
+<body class="bg-nordic-bg text-nordic-text font-ui overflow-hidden h-screen w-screen flex">
+<aside class="w-80 h-full flex flex-col glass-panel z-20 border-r border-nordic-border relative flex-shrink-0 transition-all duration-300">
+<div class="p-6 pb-4 border-b border-nordic-border">
 <div class="flex items-center gap-3">
-<div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center shadow-neon-sm">
+<div class="w-8 h-8 rounded-lg bg-nordic-text flex items-center justify-center shadow-sm">
 <span class="material-symbols-outlined text-white text-xl">graphic_eq</span>
 </div>
 <div>
-<h1 class="text-white text-lg font-bold leading-none tracking-tight">Sonus Canvas</h1>
-<p class="text-slate-400 text-xs font-medium mt-1 tracking-wide">Spatial Audio Mixer</p>
+<h1 class="text-nordic-text text-xl font-title font-bold leading-none tracking-tight">Sonus Canvas</h1>
+<p class="text-nordic-muted text-xs font-medium mt-1 tracking-wide uppercase">Nordic Mixer</p>
 </div>
 </div>
 </div>
-<!-- Search -->
 <div class="px-6 py-4">
 <div class="relative group">
-<div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-500 group-focus-within:text-primary transition-colors">
+<div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-nordic-muted group-focus-within:text-nordic-text transition-colors">
 <span class="material-symbols-outlined text-[20px]">search</span>
 </div>
-<input class="block w-full rounded-lg bg-[#262348]/50 border-transparent focus:border-primary/50 focus:bg-[#262348] focus:ring-0 text-white placeholder-slate-500 pl-10 sm:text-sm py-2.5 transition-all" placeholder="Search sounds..." type="text"/>
+<input class="block w-full rounded-lg bg-white/50 border border-nordic-border focus:border-nordic-muted/50 focus:bg-white focus:ring-0 text-nordic-text placeholder-nordic-muted pl-10 sm:text-sm py-2.5 transition-all shadow-sm" placeholder="Search sounds..." type="text"/>
 </div>
 </div>
-<!-- Library Content -->
 <div class="flex-1 overflow-y-auto no-scrollbar px-6 pb-6 space-y-6">
-<!-- Category: Nature -->
 <div>
 <div class="flex items-center justify-between mb-3">
-<h3 class="text-slate-400 text-xs font-bold uppercase tracking-wider">Nature</h3>
-<span class="text-xs bg-[#262348] text-primary px-2 py-0.5 rounded-full">12</span>
+<h3 class="text-nordic-text font-title text-sm font-semibold tracking-wide">Nature</h3>
+<span class="text-xs bg-gray-100 text-nordic-muted px-2 py-0.5 rounded-full border border-gray-200">12</span>
 </div>
 <div class="grid gap-3">
-<!-- Sound Card -->
-<div class="group flex items-center justify-between p-3 rounded-xl bg-[#262348]/30 hover:bg-[#262348]/60 border border-transparent hover:border-primary/30 transition-all cursor-grab active:cursor-grabbing">
+<div class="group flex items-center justify-between p-3 rounded-xl bg-white/40 hover:bg-white hover:shadow-soft border border-transparent hover:border-nordic-border transition-all cursor-grab active:cursor-grabbing">
 <div class="flex items-center gap-3">
-<div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:text-white group-hover:bg-primary transition-colors">
+<div class="w-10 h-10 rounded-lg bg-pastel-sage/20 flex items-center justify-center text-gray-700 group-hover:text-gray-900 group-hover:bg-pastel-sage/30 transition-colors">
 <span class="material-symbols-outlined">water_drop</span>
 </div>
 <div>
-<p class="text-white text-sm font-semibold">Heavy Rain</p>
-<p class="text-slate-500 text-xs">Loop â¢ 2m</p>
+<p class="text-nordic-text text-sm font-semibold">Heavy Rain</p>
+<p class="text-nordic-muted text-xs">Loop â¢ 2m</p>
 </div>
 </div>
-<button class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/10 transition-colors">
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-nordic-muted hover:text-nordic-text hover:bg-gray-100 transition-colors">
 <span class="material-symbols-outlined text-[20px]">add</span>
 </button>
 </div>
-<!-- Sound Card -->
-<div class="group flex items-center justify-between p-3 rounded-xl bg-[#262348]/30 hover:bg-[#262348]/60 border border-transparent hover:border-primary/30 transition-all cursor-grab active:cursor-grabbing">
+<div class="group flex items-center justify-between p-3 rounded-xl bg-white/40 hover:bg-white hover:shadow-soft border border-transparent hover:border-nordic-border transition-all cursor-grab active:cursor-grabbing">
 <div class="flex items-center gap-3">
-<div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:text-white group-hover:bg-primary transition-colors">
+<div class="w-10 h-10 rounded-lg bg-pastel-sage/20 flex items-center justify-center text-gray-700 group-hover:text-gray-900 group-hover:bg-pastel-sage/30 transition-colors">
 <span class="material-symbols-outlined">forest</span>
 </div>
 <div>
-<p class="text-white text-sm font-semibold">Forest Wind</p>
-<p class="text-slate-500 text-xs">Dynamic</p>
+<p class="text-nordic-text text-sm font-semibold">Forest Wind</p>
+<p class="text-nordic-muted text-xs">Dynamic</p>
 </div>
 </div>
-<button class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/10 transition-colors">
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-nordic-muted hover:text-nordic-text hover:bg-gray-100 transition-colors">
 <span class="material-symbols-outlined text-[20px]">add</span>
 </button>
 </div>
-<!-- Sound Card -->
-<div class="group flex items-center justify-between p-3 rounded-xl bg-[#262348]/30 hover:bg-[#262348]/60 border border-transparent hover:border-primary/30 transition-all cursor-grab active:cursor-grabbing">
+<div class="group flex items-center justify-between p-3 rounded-xl bg-white/40 hover:bg-white hover:shadow-soft border border-transparent hover:border-nordic-border transition-all cursor-grab active:cursor-grabbing">
 <div class="flex items-center gap-3">
-<div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:text-white group-hover:bg-primary transition-colors">
+<div class="w-10 h-10 rounded-lg bg-pastel-terracotta/20 flex items-center justify-center text-gray-700 group-hover:text-gray-900 group-hover:bg-pastel-terracotta/30 transition-colors">
 <span class="material-symbols-outlined">local_fire_department</span>
 </div>
 <div>
-<p class="text-white text-sm font-semibold">Campfire</p>
-<p class="text-slate-500 text-xs">Crackle</p>
+<p class="text-nordic-text text-sm font-semibold">Campfire</p>
+<p class="text-nordic-muted text-xs">Crackle</p>
 </div>
 </div>
-<button class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/10 transition-colors">
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-nordic-muted hover:text-nordic-text hover:bg-gray-100 transition-colors">
 <span class="material-symbols-outlined text-[20px]">add</span>
 </button>
 </div>
 </div>
 </div>
-<!-- Category: Urban -->
 <div>
 <div class="flex items-center justify-between mb-3">
-<h3 class="text-slate-400 text-xs font-bold uppercase tracking-wider">Urban</h3>
-<span class="text-xs bg-[#262348] text-primary px-2 py-0.5 rounded-full">8</span>
+<h3 class="text-nordic-text font-title text-sm font-semibold tracking-wide">Urban</h3>
+<span class="text-xs bg-gray-100 text-nordic-muted px-2 py-0.5 rounded-full border border-gray-200">8</span>
 </div>
 <div class="grid gap-3">
-<!-- Sound Card -->
-<div class="group flex items-center justify-between p-3 rounded-xl bg-[#262348]/30 hover:bg-[#262348]/60 border border-transparent hover:border-primary/30 transition-all cursor-grab active:cursor-grabbing">
+<div class="group flex items-center justify-between p-3 rounded-xl bg-white/40 hover:bg-white hover:shadow-soft border border-transparent hover:border-nordic-border transition-all cursor-grab active:cursor-grabbing">
 <div class="flex items-center gap-3">
-<div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:text-white group-hover:bg-primary transition-colors">
+<div class="w-10 h-10 rounded-lg bg-pastel-blue/20 flex items-center justify-center text-gray-700 group-hover:text-gray-900 group-hover:bg-pastel-blue/30 transition-colors">
 <span class="material-symbols-outlined">coffee</span>
 </div>
 <div>
-<p class="text-white text-sm font-semibold">Coffee Shop</p>
-<p class="text-slate-500 text-xs">Chatter</p>
+<p class="text-nordic-text text-sm font-semibold">Coffee Shop</p>
+<p class="text-nordic-muted text-xs">Chatter</p>
 </div>
 </div>
-<button class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/10 transition-colors">
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-nordic-muted hover:text-nordic-text hover:bg-gray-100 transition-colors">
 <span class="material-symbols-outlined text-[20px]">add</span>
 </button>
 </div>
-<!-- Sound Card -->
-<div class="group flex items-center justify-between p-3 rounded-xl bg-[#262348]/30 hover:bg-[#262348]/60 border border-transparent hover:border-primary/30 transition-all cursor-grab active:cursor-grabbing">
+<div class="group flex items-center justify-between p-3 rounded-xl bg-white/40 hover:bg-white hover:shadow-soft border border-transparent hover:border-nordic-border transition-all cursor-grab active:cursor-grabbing">
 <div class="flex items-center gap-3">
-<div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:text-white group-hover:bg-primary transition-colors">
+<div class="w-10 h-10 rounded-lg bg-pastel-blue/20 flex items-center justify-center text-gray-700 group-hover:text-gray-900 group-hover:bg-pastel-blue/30 transition-colors">
 <span class="material-symbols-outlined">train</span>
 </div>
 <div>
-<p class="text-white text-sm font-semibold">Subway</p>
-<p class="text-slate-500 text-xs">Rumble</p>
+<p class="text-nordic-text text-sm font-semibold">Subway</p>
+<p class="text-nordic-muted text-xs">Rumble</p>
 </div>
 </div>
-<button class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/10 transition-colors">
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-nordic-muted hover:text-nordic-text hover:bg-gray-100 transition-colors">
 <span class="material-symbols-outlined text-[20px]">add</span>
 </button>
 </div>
 </div>
 </div>
-<!-- Category: Abstract -->
 <div>
 <div class="flex items-center justify-between mb-3">
-<h3 class="text-slate-400 text-xs font-bold uppercase tracking-wider">Abstract</h3>
-<span class="text-xs bg-[#262348] text-primary px-2 py-0.5 rounded-full">5</span>
+<h3 class="text-nordic-text font-title text-sm font-semibold tracking-wide">Abstract</h3>
+<span class="text-xs bg-gray-100 text-nordic-muted px-2 py-0.5 rounded-full border border-gray-200">5</span>
 </div>
 <div class="grid gap-3">
-<!-- Sound Card -->
-<div class="group flex items-center justify-between p-3 rounded-xl bg-[#262348]/30 hover:bg-[#262348]/60 border border-transparent hover:border-primary/30 transition-all cursor-grab active:cursor-grabbing">
+<div class="group flex items-center justify-between p-3 rounded-xl bg-white/40 hover:bg-white hover:shadow-soft border border-transparent hover:border-nordic-border transition-all cursor-grab active:cursor-grabbing">
 <div class="flex items-center gap-3">
-<div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:text-white group-hover:bg-primary transition-colors">
+<div class="w-10 h-10 rounded-lg bg-gray-200 flex items-center justify-center text-gray-700 group-hover:text-gray-900 group-hover:bg-gray-300 transition-colors">
 <span class="material-symbols-outlined">waves</span>
 </div>
 <div>
-<p class="text-white text-sm font-semibold">Brown Noise</p>
-<p class="text-slate-500 text-xs">Focus</p>
+<p class="text-nordic-text text-sm font-semibold">Brown Noise</p>
+<p class="text-nordic-muted text-xs">Focus</p>
 </div>
 </div>
-<button class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/10 transition-colors">
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-nordic-muted hover:text-nordic-text hover:bg-gray-100 transition-colors">
 <span class="material-symbols-outlined text-[20px]">add</span>
 </button>
 </div>
 </div>
 </div>
 </div>
-<!-- User Profile (Bottom Sidebar) -->
-<div class="p-4 border-t border-white/5 bg-[#1b1933]/50">
+<div class="p-4 border-t border-nordic-border bg-white/40">
 <div class="flex items-center gap-3">
-<div class="w-10 h-10 rounded-full bg-gradient-to-tr from-primary to-purple-500 p-[2px]">
-<div class="w-full h-full rounded-full bg-slate-800 flex items-center justify-center overflow-hidden">
-<span class="material-symbols-outlined text-white text-sm">person</span>
+<div class="w-10 h-10 rounded-full border border-gray-200 p-[2px] bg-white">
+<div class="w-full h-full rounded-full bg-gray-100 flex items-center justify-center overflow-hidden text-gray-400">
+<span class="material-symbols-outlined text-sm">person</span>
 </div>
 </div>
 <div class="flex-1">
-<p class="text-white text-sm font-medium">Alex Chen</p>
-<p class="text-slate-500 text-xs">Free Plan</p>
+<p class="text-nordic-text text-sm font-medium">Alex Chen</p>
+<p class="text-nordic-muted text-xs">Free Plan</p>
 </div>
-<button class="text-slate-400 hover:text-white transition-colors">
+<button class="text-nordic-muted hover:text-nordic-text transition-colors">
 <span class="material-symbols-outlined">settings</span>
 </button>
 </div>
 </div>
 </aside>
-<!-- Main Canvas Area -->
-<main class="flex-1 relative h-full bg-background-dark overflow-hidden flex flex-col">
-<!-- Grid Background -->
-<div class="absolute inset-0 bg-grid-pattern opacity-20 pointer-events-none"></div>
-<div class="absolute inset-0 bg-gradient-to-b from-background-dark/80 via-transparent to-background-dark/80 pointer-events-none"></div>
-<!-- Top Right Controls (Floating) -->
+<main class="flex-1 relative h-full bg-nordic-bg overflow-hidden flex flex-col">
+<div class="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none"></div>
+<div class="absolute inset-0 bg-gradient-to-b from-white/30 via-transparent to-white/30 pointer-events-none"></div>
 <div class="absolute top-6 right-6 z-30 flex items-center gap-4">
-<!-- Playback/Timer Widget -->
-<div class="glass-panel rounded-full h-12 px-1 flex items-center p-1 gap-1 shadow-lg">
-<div class="flex items-center px-4 gap-3 border-r border-white/10 h-full">
-<span class="text-white font-mono text-lg font-medium tracking-wider">24:59</span>
-<button class="text-slate-400 hover:text-white transition-colors">
+<div class="glass-panel rounded-full h-12 px-1 flex items-center p-1 gap-1 shadow-soft">
+<div class="flex items-center px-4 gap-3 border-r border-nordic-border h-full">
+<span class="text-nordic-text font-ui text-lg font-medium tracking-wide">24:59</span>
+<button class="text-nordic-muted hover:text-nordic-text transition-colors">
 <span class="material-symbols-outlined text-[20px]">timer</span>
 </button>
 </div>
-<button class="w-10 h-10 rounded-full bg-primary hover:bg-primary-glow text-white flex items-center justify-center transition-all shadow-neon-sm">
+<button class="w-10 h-10 rounded-full bg-nordic-text hover:bg-black text-white flex items-center justify-center transition-all shadow-md">
 <span class="material-symbols-outlined text-[24px]">play_arrow</span>
 </button>
 </div>
-<!-- Volume & Actions -->
-<div class="glass-panel rounded-full h-12 flex items-center px-4 gap-4 shadow-lg">
+<div class="glass-panel rounded-full h-12 flex items-center px-4 gap-4 shadow-soft">
 <div class="flex items-center gap-2 group">
-<button class="text-slate-400 group-hover:text-white transition-colors">
+<button class="text-nordic-muted group-hover:text-nordic-text transition-colors">
 <span class="material-symbols-outlined text-[20px]">volume_up</span>
 </button>
-<div class="w-24 h-1 bg-slate-700 rounded-full overflow-hidden relative">
-<div class="absolute left-0 top-0 bottom-0 bg-primary w-3/4 rounded-full"></div>
+<div class="w-24 h-1 bg-gray-200 rounded-full overflow-hidden relative">
+<div class="absolute left-0 top-0 bottom-0 bg-nordic-text w-3/4 rounded-full"></div>
 </div>
 </div>
-<div class="w-px h-6 bg-white/10"></div>
-<button class="text-slate-400 hover:text-white transition-colors" title="Save Scene">
+<div class="w-px h-6 bg-nordic-border"></div>
+<button class="text-nordic-muted hover:text-nordic-text transition-colors" title="Save Scene">
 <span class="material-symbols-outlined text-[20px]">save</span>
 </button>
-<button class="text-slate-400 hover:text-white transition-colors" title="Reset Canvas">
+<button class="text-nordic-muted hover:text-nordic-text transition-colors" title="Reset Canvas">
 <span class="material-symbols-outlined text-[20px]">restart_alt</span>
 </button>
 </div>
 </div>
-<!-- Canvas Interaction Area -->
 <div class="flex-1 relative w-full h-full flex items-center justify-center">
-<!-- Listener (Center Origin) -->
-<div class="relative w-4 h-4 rounded-full bg-white shadow-[0_0_15px_rgba(255,255,255,0.5)] z-10 animate-pulse-ring">
-<div class="absolute -inset-32 border border-dashed border-white/5 rounded-full pointer-events-none"></div>
-<div class="absolute -inset-64 border border-dashed border-white/5 rounded-full pointer-events-none"></div>
-<div class="absolute top-6 left-1/2 -translate-x-1/2 text-[10px] text-slate-500 font-mono tracking-widest uppercase pointer-events-none">Listener</div>
+<div class="relative w-4 h-4 rounded-full bg-nordic-text shadow-sm z-10 animate-pulse-ring">
+<div class="absolute -inset-32 border border-dashed border-gray-300 rounded-full pointer-events-none opacity-40"></div>
+<div class="absolute -inset-64 border border-dashed border-gray-300 rounded-full pointer-events-none opacity-30"></div>
+<div class="absolute top-6 left-1/2 -translate-x-1/2 text-[10px] text-nordic-muted font-ui tracking-widest uppercase pointer-events-none">Listener</div>
 </div>
-<!-- Active Audio Node: Rain (Top Left) -->
 <div class="absolute top-1/4 left-1/3 group cursor-grab active:cursor-grabbing">
-<!-- Influence Radius -->
-<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 rounded-full border border-primary/20 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
-<!-- Node Body -->
-<div class="relative w-14 h-14 rounded-full bg-surface-dark border border-primary/50 shadow-neon-sm flex items-center justify-center z-20 hover:scale-110 transition-transform duration-300">
-<span class="material-symbols-outlined text-primary text-2xl">water_drop</span>
-<!-- Volume Level Ring Indicator (CSS simulation) -->
-<svg class="absolute inset-0 w-full h-full -rotate-90 pointer-events-none">
-<circle cx="28" cy="28" fill="none" r="26" stroke="#262348" stroke-width="2"></circle>
-<circle cx="28" cy="28" fill="none" r="26" stroke="#3b2bee" stroke-dasharray="163" stroke-dashoffset="40" stroke-linecap="round" stroke-width="2"></circle>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 rounded-full border border-pastel-sage/30 bg-pastel-sage/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+<div class="relative w-14 h-14 rounded-full bg-pastel-sage border border-white/50 shadow-orb flex items-center justify-center z-20 hover:scale-105 transition-transform duration-300">
+<span class="material-symbols-outlined text-white text-2xl">water_drop</span>
+<svg class="absolute inset-0 w-full h-full -rotate-90 pointer-events-none opacity-50">
+<circle cx="28" cy="28" fill="none" r="26" stroke="white" stroke-opacity="0.3" stroke-width="2"></circle>
+<circle cx="28" cy="28" fill="none" r="26" stroke="white" stroke-dasharray="163" stroke-dashoffset="40" stroke-linecap="round" stroke-width="2"></circle>
 </svg>
 </div>
-<!-- Label -->
 <div class="absolute top-16 left-1/2 -translate-x-1/2 text-center w-24">
-<p class="text-white text-xs font-bold shadow-black drop-shadow-md">Heavy Rain</p>
-<p class="text-slate-400 text-[10px]">75% Vol</p>
+<p class="text-nordic-text text-xs font-bold font-title tracking-wide">Heavy Rain</p>
+<p class="text-nordic-muted text-[10px] font-medium">75% Vol</p>
 </div>
 </div>
-<!-- Active Audio Node: Fire (Bottom Right) -->
 <div class="absolute bottom-1/3 right-1/4 group cursor-grab active:cursor-grabbing">
-<!-- Influence Radius -->
-<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-40 h-40 rounded-full border border-orange-500/20 bg-orange-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
-<!-- Node Body -->
-<div class="relative w-14 h-14 rounded-full bg-surface-dark border border-orange-500/50 shadow-[0_0_10px_rgba(249,115,22,0.5)] flex items-center justify-center z-20 hover:scale-110 transition-transform duration-300">
-<span class="material-symbols-outlined text-orange-500 text-2xl">local_fire_department</span>
-<svg class="absolute inset-0 w-full h-full -rotate-90 pointer-events-none">
-<circle cx="28" cy="28" fill="none" r="26" stroke="#262348" stroke-width="2"></circle>
-<circle cx="28" cy="28" fill="none" r="26" stroke="#f97316" stroke-dasharray="163" stroke-dashoffset="80" stroke-linecap="round" stroke-width="2"></circle>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-40 h-40 rounded-full border border-pastel-terracotta/30 bg-pastel-terracotta/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+<div class="relative w-14 h-14 rounded-full bg-pastel-terracotta border border-white/50 shadow-orb flex items-center justify-center z-20 hover:scale-105 transition-transform duration-300">
+<span class="material-symbols-outlined text-white text-2xl">local_fire_department</span>
+<svg class="absolute inset-0 w-full h-full -rotate-90 pointer-events-none opacity-50">
+<circle cx="28" cy="28" fill="none" r="26" stroke="white" stroke-opacity="0.3" stroke-width="2"></circle>
+<circle cx="28" cy="28" fill="none" r="26" stroke="white" stroke-dasharray="163" stroke-dashoffset="80" stroke-linecap="round" stroke-width="2"></circle>
 </svg>
 </div>
-<!-- Label -->
 <div class="absolute top-16 left-1/2 -translate-x-1/2 text-center w-24">
-<p class="text-white text-xs font-bold shadow-black drop-shadow-md">Campfire</p>
-<p class="text-slate-400 text-[10px]">45% Vol</p>
+<p class="text-nordic-text text-xs font-bold font-title tracking-wide">Campfire</p>
+<p class="text-nordic-muted text-[10px] font-medium">45% Vol</p>
 </div>
 </div>
-<!-- Active Audio Node: Coffee Shop (Far Left) -->
-<div class="absolute bottom-1/4 left-[15%] group cursor-grab active:cursor-grabbing opacity-60 hover:opacity-100 transition-opacity">
-<!-- Influence Radius -->
-<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 rounded-full border border-emerald-500/20 bg-emerald-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
-<!-- Node Body -->
-<div class="relative w-12 h-12 rounded-full bg-surface-dark border border-emerald-500/50 shadow-[0_0_5px_rgba(16,185,129,0.5)] flex items-center justify-center z-20 hover:scale-110 transition-transform duration-300">
-<span class="material-symbols-outlined text-emerald-500 text-xl">coffee</span>
+<div class="absolute bottom-1/4 left-[15%] group cursor-grab active:cursor-grabbing opacity-90 hover:opacity-100 transition-opacity">
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 rounded-full border border-pastel-blue/30 bg-pastel-blue/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+<div class="relative w-12 h-12 rounded-full bg-pastel-blue border border-white/50 shadow-orb flex items-center justify-center z-20 hover:scale-105 transition-transform duration-300">
+<span class="material-symbols-outlined text-white text-xl">coffee</span>
 </div>
-<!-- Label -->
 <div class="absolute top-14 left-1/2 -translate-x-1/2 text-center w-24">
-<p class="text-white text-xs font-bold shadow-black drop-shadow-md">Cafe</p>
-<p class="text-slate-400 text-[10px]">20% Vol</p>
+<p class="text-nordic-text text-xs font-bold font-title tracking-wide">Cafe</p>
+<p class="text-nordic-muted text-[10px] font-medium">20% Vol</p>
 </div>
 </div>
 </div>
-<!-- Bottom Player/Status Bar -->
-<div class="absolute bottom-6 left-1/2 -translate-x-1/2 glass-panel px-6 py-3 rounded-2xl flex items-center gap-6 z-30 shadow-2xl border-t border-white/10">
+<div class="absolute bottom-6 left-1/2 -translate-x-1/2 glass-panel px-6 py-3 rounded-2xl flex items-center gap-6 z-30 shadow-soft border border-white">
 <div class="flex flex-col items-center gap-1 group cursor-pointer">
-<div class="w-8 h-8 rounded-full bg-primary/20 text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors">
+<div class="w-8 h-8 rounded-full bg-pastel-sage/10 text-pastel-sage hover:bg-pastel-sage hover:text-white flex items-center justify-center transition-colors">
 <span class="material-symbols-outlined text-[18px]">water_drop</span>
 </div>
-<div class="w-1 h-1 rounded-full bg-primary mt-1"></div>
+<div class="w-1 h-1 rounded-full bg-pastel-sage mt-1"></div>
 </div>
 <div class="flex flex-col items-center gap-1 group cursor-pointer">
-<div class="w-8 h-8 rounded-full bg-orange-500/20 text-orange-500 flex items-center justify-center group-hover:bg-orange-500 group-hover:text-white transition-colors">
+<div class="w-8 h-8 rounded-full bg-pastel-terracotta/10 text-pastel-terracotta hover:bg-pastel-terracotta hover:text-white flex items-center justify-center transition-colors">
 <span class="material-symbols-outlined text-[18px]">local_fire_department</span>
 </div>
-<div class="w-1 h-1 rounded-full bg-orange-500 mt-1"></div>
+<div class="w-1 h-1 rounded-full bg-pastel-terracotta mt-1"></div>
 </div>
 <div class="flex flex-col items-center gap-1 group cursor-pointer opacity-50 hover:opacity-100 transition-opacity">
-<div class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-500 flex items-center justify-center group-hover:bg-emerald-500 group-hover:text-white transition-colors">
+<div class="w-8 h-8 rounded-full bg-pastel-blue/10 text-pastel-blue hover:bg-pastel-blue hover:text-white flex items-center justify-center transition-colors">
 <span class="material-symbols-outlined text-[18px]">coffee</span>
 </div>
-<div class="w-1 h-1 rounded-full bg-emerald-500 mt-1 opacity-0 group-hover:opacity-100"></div>
+<div class="w-1 h-1 rounded-full bg-pastel-blue mt-1 opacity-0 group-hover:opacity-100"></div>
 </div>
-<div class="w-px h-8 bg-white/10 mx-2"></div>
-<button class="text-slate-400 hover:text-white transition-colors flex items-center gap-2 text-xs font-medium uppercase tracking-wider">
+<div class="w-px h-8 bg-nordic-border mx-2"></div>
+<button class="text-nordic-muted hover:text-nordic-text transition-colors flex items-center gap-2 text-xs font-bold uppercase tracking-wider font-ui">
 <span class="material-symbols-outlined text-[18px]">tune</span>
                 Mixer
-             </button>
+            </button>
 </div>
 </main>
+
 </body></html>
